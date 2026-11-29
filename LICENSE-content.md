@@ -19,6 +19,7 @@ their credit when you reuse it, as the charts do.
 | `src/scripts/plug.js` | the plug animation is by [PauseAI Österreich](https://pauseai.at/), adapted here with the author's approval |
 | `src/assets/akcie/*` | photos from our events, © PauseAI Slovensko; the people in them have not agreed to reuse elsewhere |
 | `src/assets/protesty/*` | photos from PauseAI protests, supplied by our members; the people in them have not agreed to reuse elsewhere |
+| `src/assets/ludia/*` | portraits of our members, © the people in them or their photographers, published here with their permission; not for reuse elsewhere |
 | `public/praca/*` | the thesis is © Bianka Madarászová, published here with her permission |
 | `src/content/zdroje/covers/*` | the publishers named under each book on the site |
 | `src/content/tvrdenia/media/*` | stills from interviews by Palisade Research, [frominside.ai](https://frominside.ai/), CC BY 4.0 |

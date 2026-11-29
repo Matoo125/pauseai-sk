@@ -19,9 +19,51 @@ pokroku. Chceme, aby pre najsilnejšie AI systémy platili podobné pravidlá ak
 
 ## Ľudia
 
-- Matej Vrzala
-- Bianka Madarászová, zakladateľka
-- Patrik Šimko
+<div class="person">
+
+![Portrét Bianky Madarászovej.](../../assets/ludia/bianka-madaraszova.jpg)
+
+### Bianka Madarászová, zakladateľka
+
+Študuje na Univerzite Komenského v Bratislave, v odbore filozofia. Na akademickej pôde sa
+zaoberá otázkami vplyvu umelej inteligencie na ľudské kognitívne schopnosti, vplyvom moderných
+technológií na odcudzenie človeka vo vzťahu k prírode, druhým ľuďom, k vlastnej práci a sebe
+samému.
+
+Zaujímajú ju aj otázky racionálneho rozhodovania sa, pri ktorých sa prikláňa k filozofii
+pragmatizmu a otvoreným riešeniam, ktoré ponúka. Mimo univerzity má veľmi blízko aj
+k výtvarnému umeniu, grafike, kresbe a maľbe.
+
+</div>
+
+<div class="person">
+
+![Portrét Patrika Šimka.](../../assets/ludia/patrik-simko.jpg)
+
+### Patrik Šimko, PhD.
+
+Neurovedec s doktorátom zo spájania stimulácie mozgu a neurozobrazovania. Pohybuje sa na
+rozhraní neurovedy a jej klinických, vzdelávacích a systémových aplikácií. V malom americkom
+startupe vedie klinickú štúdiu zdravotníckej pomôcky, ktorá pohybom podporuje čistenie mozgu.
+
+Zaujíma ho plasticita mozgu, prevencia a životný štýl, výskum vedomia a umelá inteligencia.
+Prednáša a pôsobí ako vedecký konzultant pre klinické štúdie, neurotechnológie a AI.
+Viac na [patriksimko.com](https://www.patriksimko.com/).
+
+</div>
+
+<div class="person">
+
+![Portrét Mateja Vrzalu.](../../assets/ludia/matej-vrzala.jpg)
+
+### Matej Vrzala
+
+Softvérový vývojár. Momentálne je bez práce, lebo jeho prácu už zautomatizovali. Venuje sa
+budovaniu komunít okolo efektívneho altruizmu a [Projektu Empatia](https://www.projektempatia.sk/).
+
+Rád tancuje, s priateľmi aj s neznámymi ľuďmi. Viac na [matej.hireme.sk](https://matej.hireme.sk/).
+
+</div>
 
 <h2 id="praca">Bakalárska práca našej zakladateľky</h2>
 

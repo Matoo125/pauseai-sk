@@ -1189,6 +1189,36 @@ ol {
   line-height: 1.5;
 }
 
+/* A person on /kto-sme/: a square portrait beside the name and bio; above them on a phone. */
+.person {
+  display: flow-root;
+  margin-top: 28px;
+}
+
+.person p:has(> img) {
+  width: min(11rem, 50%);
+  margin-top: 6px;
+}
+
+.person h3 {
+  margin-top: 20px;
+}
+
+@media (min-width: 640px) {
+  .person p:has(> img) {
+    float: left;
+    margin-right: 28px;
+  }
+
+  .person h3 {
+    margin-top: 0;
+  }
+
+  .person > :not(:has(> img)) {
+    overflow: hidden;
+  }
+}
+
 .article-back {
   margin-top: clamp(40px, 6vw, 64px);
   padding-top: 18px;
