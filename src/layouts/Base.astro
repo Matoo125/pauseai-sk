@@ -49,6 +49,8 @@ const previewUrl = new URL(preview.src, Astro.site);
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={text.hero.photo_alt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- Umami (self-hosted, cookieless) analytics; data-domains keeps local dev out of the stats. -->
+    <script is:inline defer src="https://stats.altfresh.sk/script.js" data-website-id="51fc2af3-bb30-4c68-a5d8-0e8b2d224007" data-domains="pauseai.sk"></script>
   </head>
   <body>
     <a class="skip" href="#obsah">{site.skip}</a>
