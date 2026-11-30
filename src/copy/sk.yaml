@@ -81,6 +81,7 @@ events:
       Prednášajúci z PauseAI CZ stojí pred plátnom so snímkou prednášky o demokracii
       a umelej inteligencii.
   caption: Bratislava, 26. novembra 2026. Večer prednášok s kolegami z PauseAI Česko.
+  caption_link: Fotky a ďalšie z večera nájdeš na Instagrame Bratislavského krúžku.
 
 # The landing page's section about what there is to read: the claims on /informacie/ (the list
 # is filled in from src/content/tvrdenia/) and the articles (from src/content/clanky/).
