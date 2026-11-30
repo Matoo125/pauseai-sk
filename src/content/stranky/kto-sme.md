@@ -2,11 +2,11 @@
 title: Kto sme
 lead: >-
   PauseAI Slovensko je dobrovoľnícka občianska iniciatíva. Hlásime sa k medzinárodnému hnutiu
-  PauseAI a k jeho vyhláseniu.
+  PauseAI a k jeho [vyhláseniu](https://pauseai.info/statement).
 description: Kto stojí za PauseAI Slovensko, ako sme financovaní a ako nás kontaktovať.
 ---
 
-## Prečo to robíme
+## Chýbajú garancie bezpečnosti
 
 Umelá inteligencia môže veľmi pomôcť v medicíne, vzdelávaní aj vede. Komerčné preteky však
 tlačia firmy, aby vydávali stále silnejšie modely, hoci ani ich vývojári nerozumejú, ako tieto
@@ -62,6 +62,19 @@ Softvérový vývojár. Momentálne je bez práce, lebo jeho prácu už zautomat
 budovaniu komunít okolo efektívneho altruizmu a [Projektu Empatia](https://www.projektempatia.sk/).
 
 Rád tancuje, s priateľmi aj s neznámymi ľuďmi. Viac na [matej.hireme.sk](https://matej.hireme.sk/).
+
+</div>
+
+<div class="person">
+
+![Portrét Michala Kostyala.](../../assets/ludia/michal-kostyal.jpg)
+
+### Michal Kostyal
+
+Výkonný riaditeľ a spoluzakladateľ firmy [Swift Robotics](https://www.swiftrobotics.ai/), ktorá
+pôsobí v Londýne a Bombaji. Firma vyvíja spoločenské roboty s umelou inteligenciou pre
+starostlivosť o seniorov a autonómne roboty, ktoré v zdravotníckych zariadeniach rozvážajú
+zásielky.
 
 </div>
 

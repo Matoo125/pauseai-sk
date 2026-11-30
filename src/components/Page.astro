@@ -1,16 +1,18 @@
 ---
 // A subpage: the orange header with a title and lead, then the page's own content.
+// The lead may carry [links](url); the description falls back to the lead without them.
 import Base from '../layouts/Base.astro';
 import Topbar from './Topbar.astro';
 import Footer from './Footer.astro';
-import { copy } from '../lib/copy';
+import { copy, rich } from '../lib/copy';
 
 interface Props {
   heading: string;
   lead: string;
   description?: string;
 }
-const { heading, lead, description = lead } = Astro.props;
+const { heading, lead } = Astro.props;
+const description = Astro.props.description ?? lead.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1');
 ---
 
 <Base title={`${heading} — ${copy.site.name}`} description={description}>
@@ -18,7 +20,7 @@ const { heading, lead, description = lead } = Astro.props;
     <Topbar />
     <div class="wrap page-head">
       <h1>{heading}</h1>
-      <p>{lead}</p>
+      <p set:html={rich(lead)} />
     </div>
   </div>
 
