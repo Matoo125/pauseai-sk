@@ -1,0 +1,25 @@
+---
+// The landing page's section on the bachelor's thesis of our founder; the file is in public/praca/.
+import { copyFor, type Lang } from '../lib/copy';
+import { thesisHref } from '../data/site';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'sk' } = Astro.props;
+const { thesis } = copyFor(lang);
+---
+
+<section class="band" id="praca">
+  <div class="wrap">
+    <header class="band-head">
+      <h2>{thesis.heading}</h2>
+      <p>{thesis.lead}</p>
+    </header>
+    <div class="hero-actions">
+      <a class="button" href={thesisHref}>{thesis.cta}</a>
+      {thesis.cta_about && <a class="text-link" href="/kto-sme/#praca">{thesis.cta_about}</a>}
+    </div>
+    <p class="hero-note">{thesis.note}</p>
+  </div>
+</section>

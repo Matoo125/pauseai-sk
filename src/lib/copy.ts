@@ -21,7 +21,8 @@ export type ChartText = Record<string, any>;
 export interface Copy {
   site: { name: string; title: string; description: string; email: string; skip: string; logo_label: string };
   nav: Record<'label' | 'evidence' | 'articles' | 'questions' | 'about' | 'join' | 'switch', string>;
-  hero: { title: string[]; lead: string; cta: string; cta_about: string; note: string; movement: string; cta_join: string; photo_alt: string };
+  hero: { title: string[]; lead: string; cta: string; cta_more: string; movement: string; photo_alt: string };
+  thesis: Record<'heading' | 'lead' | 'cta' | 'cta_about' | 'note', string>;
   events: { heading: string; intro: string; photos: Record<'room' | 'horizon' | 'democracy', string>; caption: string };
   home_info: Record<'heading' | 'intro' | 'claims_heading' | 'claims_button' | 'articles_heading' | 'articles_button', string>;
   articles: Record<'heading' | 'lead' | 'description' | 'read' | 'all' | 'published' | 'feedback', string>;

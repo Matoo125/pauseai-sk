@@ -61,8 +61,6 @@ Viac na [patriksimko.com](https://www.patriksimko.com/).
 Softvérový vývojár. Momentálne je bez práce, lebo jeho prácu už zautomatizovali. Venuje sa
 budovaniu komunít okolo efektívneho altruizmu a [Projektu Empatia](https://www.projektempatia.sk/).
 
-Rád tancuje, s priateľmi aj s neznámymi ľuďmi. Viac na [matej.hireme.sk](https://matej.hireme.sk/).
-
 </div>
 
 <div class="person">

@@ -30,11 +30,27 @@ nav:
   # The link to the other language version (the English landing page /en/).
   switch: English
 
-# The top of the landing page presents the bachelor's thesis of our founder, Bianka Madarászová.
+# The top of the landing page: who we are and what we ask for.
 hero:
   title:
-    - Rozširuje AI naše myslenie?
-    - Alebo ho nahrádza?
+    - Za bezpečnú a demokratickú
+    - budúcnosť umelej inteligencie
+  lead: >-
+    PauseAI Slovensko je dobrovoľnícka občianska iniciatíva. Žiadame medzinárodnú dohodu
+    o dočasnej pauze v tréningu najvýkonnejších systémov AI, kým nebudeme vedieť, ako ich stavať
+    bezpečne a udržať pod demokratickou kontrolou. Nástrojov, ktoré používaš dnes, sa pauza netýka.
+  cta: Pridaj sa
+  # The second link goes to the question Prečo pauza? on /otazky/.
+  cta_more: Prečo pauza?
+  movement: PauseAI Slovensko je súčasť celosvetového hnutia PauseAI, ktoré vzniklo v roku 2023.
+  # Description of the link-preview photo.
+  photo_alt: >-
+    Ľudia na zhromaždení PauseAI držia oranžové transparenty so symbolom pauzy a nápismi proti
+    nekontrolovanému vývoju AI.
+
+# Right under the top of the landing page: the bachelor's thesis of our founder, Bianka Madarászová.
+thesis:
+  heading: Rozširuje AI naše myslenie? Alebo ho nahrádza?
   lead: >-
     Bakalárska práca našej zakladateľky Bianky Madarászovej skúma, čo robia jazykové modely
     s kognitívnymi schopnosťami ľudí, ktorí ich používajú. Ten istý nástroj ich môže posilňovať
@@ -44,12 +60,6 @@ hero:
   note: >-
     Is AI Extending or Replacing our Cognitive Abilities? Filozofická fakulta Univerzity
     Komenského, 2026. 45 strán, po anglicky.
-  movement: PauseAI Slovensko je súčasť celosvetového hnutia PauseAI, ktoré vzniklo v roku 2023.
-  cta_join: Pridaj sa k nám.
-  # Description of the link-preview photo.
-  photo_alt: >-
-    Ľudia na zhromaždení PauseAI držia oranžové transparenty so symbolom pauzy a nápismi proti
-    nekontrolovanému vývoju AI.
 
 # Photos from our events, on the landing page above the sign-up.
 events:

@@ -23,8 +23,23 @@ nav:
 
 hero:
   title:
-    - Is AI extending our thinking?
-    - Or replacing it?
+    - For a safe and democratic
+    - future of artificial intelligence
+  lead: >-
+    PauseAI Slovakia is a volunteer citizens' initiative. We ask for an international agreement
+    on a temporary pause on training the most powerful AI systems, until we know how to build
+    them safely and keep them under democratic control. The pause does not concern the tools you
+    use today.
+  cta: Join us
+  # The second link goes to the section What we ask for, further down the page.
+  cta_more: What we ask for
+  movement: PauseAI Slovakia is part of the worldwide PauseAI movement, founded in 2023.
+  photo_alt: >-
+    People at a PauseAI rally hold orange placards with the pause symbol and slogans against
+    uncontrolled AI development.
+
+thesis:
+  heading: Is AI extending our thinking? Or replacing it?
   lead: >-
     The bachelor's thesis of our founder, Bianka Madarászová, examines what language models do
     to the cognitive abilities of the people who use them. The same tool can strengthen them or
@@ -36,11 +51,6 @@ hero:
   note: >-
     Is AI Extending or Replacing our Cognitive Abilities? Faculty of Arts, Comenius University,
     2026. 45 pages, in English.
-  movement: PauseAI Slovakia is part of the worldwide PauseAI movement, founded in 2023.
-  cta_join: Join us.
-  photo_alt: >-
-    People at a PauseAI rally hold orange placards with the pause symbol and slogans against
-    uncontrolled AI development.
 
 # Exists only on the English page, in place of the Slovak section about claims and articles.
 about:

@@ -18,7 +18,7 @@ bun run data     # refresh the chart data from Epoch AI
 
 The pages:
 
-- **/** — the pitch in one scroll: hero (the founder's thesis), one section pointing to the
+- **/** — the pitch in one scroll: hero (who we are and what we ask for), the founder's thesis, one section pointing to the
   evidence and the articles, event photos, sign-up.
 - **/informacie/** — the evidence, as a list of *claims*. A claim is one sentence we assert, the chart
   or figure behind it, a few lines of context including what the data doesn't show, and its
