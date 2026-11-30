@@ -1,6 +1,8 @@
 ---
 // The landing page's section on the bachelor's thesis of our founder; the file is in public/praca/.
 import { copyFor, type Lang } from '../lib/copy';
+import { Image } from 'astro:assets';
+import drawing from '../assets/praca-kresba.jpg';
 import { thesisHref } from '../data/site';
 
 interface Props {
@@ -11,15 +13,24 @@ const { thesis } = copyFor(lang);
 ---
 
 <section class="band" id="praca">
-  <div class="wrap">
-    <header class="band-head">
-      <h2>{thesis.heading}</h2>
-      <p>{thesis.lead}</p>
-    </header>
-    <div class="hero-actions">
-      <a class="button" href={thesisHref}>{thesis.cta}</a>
-      {thesis.cta_about && <a class="text-link" href="/kto-sme/#praca">{thesis.cta_about}</a>}
+  <div class="wrap thesis">
+    <div>
+      <header class="band-head">
+        <h2>{thesis.heading}</h2>
+        <p>{thesis.lead}</p>
+      </header>
+      <div class="hero-actions">
+        <a class="button" href={thesisHref}>{thesis.cta}</a>
+        {thesis.cta_about && <a class="text-link" href="/kto-sme/#praca">{thesis.cta_about}</a>}
+      </div>
+      <p class="hero-note">{thesis.note}</p>
     </div>
-    <p class="hero-note">{thesis.note}</p>
+    <Image
+      class="thesis-image"
+      src={drawing}
+      alt={thesis.image_alt}
+      widths={[320, 480, 640]}
+      sizes="(max-width: 860px) 70vw, 320px"
+    />
   </div>
 </section>

@@ -1731,3 +1731,25 @@ ol {
     transition: none;
   }
 }
+
+/* The thesis band: the text beside a drawing; the drawing below the text on a phone. */
+.thesis {
+  display: grid;
+  gap: clamp(28px, 5vw, 56px);
+  align-items: center;
+}
+
+.thesis-image {
+  width: min(20rem, 70%);
+  height: auto;
+}
+
+@media (min-width: 860px) {
+  .thesis {
+    grid-template-columns: 1fr 20rem;
+  }
+
+  .thesis-image {
+    width: 100%;
+  }
+}
