@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// The reading list at the end of /informacie/: one Markdown file per book or report.
+// The reading list at the end of /informacie/: one Markdown file per book, report or interview.
 // The body is not shown; the list uses the front matter only.
 const zdroje = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/zdroje' }),
@@ -11,7 +11,7 @@ const zdroje = defineCollection({
       authors: z.string(),
       year: z.number(),
       // What kind of text it is; decides which group it is listed under.
-      kind: z.enum(['report', 'argument', 'book']),
+      kind: z.enum(['report', 'argument', 'book', 'interview']),
       // The source's central claim in a sentence or two.
       claim: z.string(),
       url: z.string().url(),

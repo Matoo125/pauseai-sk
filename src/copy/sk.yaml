@@ -67,6 +67,8 @@ events:
   intro: >-
     O umelej inteligencii sa dá čítať, ale lepšie sa o nej rozpráva. Organizujeme prednášky
     a diskusie, na ktoré môže prísť každý.
+  # Heading above the list of upcoming events; the events themselves are in src/data/events.ts.
+  upcoming: Najbližšie akcie
   # Descriptions of the photos for people who can't see them.
   photos:
     room: >-
@@ -126,6 +128,7 @@ evidence_page:
       report: Vedecký prehľad
       argument: Argument
       book: Kniha
+      interview: Rozhovor
     open: Otvoriť
     disagree: >-
       Autori sa nezhodnú na tom, ako by k najhoršiemu došlo. Yudkowsky a Soares opisujú náhlu

@@ -1,15 +1,28 @@
 ---
-// Photos from our own events. They are in src/assets/akcie/; their descriptions are in sk.yaml.
+// Upcoming events with their invitation pictures (src/data/events.ts), then photos from past ones. The photos are in
+// src/assets/akcie/; their descriptions are in sk.yaml.
 import { Image } from 'astro:assets';
 import room from '../assets/akcie/bratislava-2026-11-sala.jpg';
 import horizon from '../assets/akcie/bratislava-2026-11-casovy-horizont.jpg';
 import democracy from '../assets/akcie/bratislava-2026-11-demokracia.jpg';
 import { copyFor, type Lang } from '../lib/copy';
+import { upcoming } from '../data/events';
 
 interface Props {
   lang?: Lang;
 }
-const { events } = copyFor(Astro.props.lang);
+const { lang = 'sk' } = Astro.props;
+const { events } = copyFor(lang);
+
+// "štvrtok 3. decembra, 18:00" / "Thursday 3 December, 18:00", in Slovak time.
+const zone = 'Europe/Bratislava';
+const locale = lang === 'en' ? 'en-GB' : 'sk-SK';
+const day = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: zone });
+const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: zone });
+const when = (event: (typeof upcoming)[number]) =>
+  'repeats' in event
+    ? event.repeats[lang]
+    : `${day.format(new Date(event.start)).replace(',', '')}, ${time.format(new Date(event.start))}`;
 const photos = [
   { src: room, alt: events.photos.room },
   { src: horizon, alt: events.photos.horizon },
@@ -23,6 +36,34 @@ const photos = [
       <h2>{events.heading}</h2>
       <p>{events.intro}</p>
     </header>
+    {
+      upcoming.length > 0 && (
+        <div class="events-next">
+          <h3>{events.upcoming}</h3>
+          <ul>
+            {upcoming.map((event) => (
+              <li data-end={'end' in event ? event.end : undefined}>
+                <p class="events-when">{when(event)}</p>
+                {event.image ? (
+                  <a class="events-image" href={event.url} rel="noopener" tabindex="-1" aria-hidden="true">
+                    <Image src={event.image} alt="" width={160} densities={[1, 2, 3]} />
+                  </a>
+                ) : (
+                  <span class="events-image" />
+                )}
+                <div>
+                  <h4>{typeof event.title === 'string' ? event.title : event.title[lang]}</h4>
+                  <p>{event.about[lang]}</p>
+                  <p class="events-place">
+                    {event.place[lang]} · <a href={event.url} rel="noopener">{event.link[lang]}</a>
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
     <figure class="events">
       <div class="events-photos">
         {
@@ -35,3 +76,13 @@ const photos = [
     </figure>
   </div>
 </section>
+
+<script is:inline>
+  // The site is rebuilt only when it changes, so events that are over are removed in the browser.
+  for (const item of document.querySelectorAll('.events-next li[data-end]')) {
+    if (new Date(item.dataset.end) < new Date()) item.remove();
+  }
+  for (const list of document.querySelectorAll('.events-next')) {
+    if (!list.querySelector('li')) list.remove();
+  }
+</script>

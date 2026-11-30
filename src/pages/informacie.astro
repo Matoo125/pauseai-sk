@@ -41,7 +41,7 @@ const claims = await Promise.all(
     })),
 );
 
-const KIND_ORDER = ['report', 'argument', 'book'];
+const KIND_ORDER = ['report', 'argument', 'book', 'interview'];
 const reading = (await getCollection('zdroje')).sort(
   (a, b) => KIND_ORDER.indexOf(a.data.kind) - KIND_ORDER.indexOf(b.data.kind) || a.data.order - b.data.order,
 );
