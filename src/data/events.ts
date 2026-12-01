@@ -46,8 +46,8 @@ export const upcoming: UpcomingEvent[] = [
     title: 'Effective Giving Party',
     place: { sk: 'Teabar.sk, Zámocká 18, Bratislava', en: 'Teabar.sk, Zámocká 18, Bratislava' },
     about: {
-      sk: 'Večer prednášok a diskusie o tom, kam darovať. Úvod o rozhodovaní pri hlbokej neistote má Adam Timlett, krátko sa predstaví aj PauseAI. Na záver spoločne rozhodneme, kam peniaze pôjdu. V angličtine.',
-      en: 'An evening of talks and discussion on where to give. Adam Timlett opens with a talk on deciding under deep uncertainty, and PauseAI is among the groups presenting. At the end we decide together where the money goes. In English.',
+      sk: 'Večer prednášok a diskusie o tom, kam darovať. Úvod o rozhodovaní pri hlbokej neistote má Adam Timlett, krátko sa predstaví aj PauseAI. Na záver spoločne rozhodneme, kam peniaze pôjdu. Organizuje Efektívny altruizmus Slovensko. V angličtine.',
+      en: 'An evening of talks and discussion on where to give. Adam Timlett opens with a talk on deciding under deep uncertainty, and PauseAI is among the groups presenting. At the end we decide together where the money goes. Hosted by Effective Altruism Slovakia. In English.',
     },
     url: 'https://luma.com/nnaorwtx',
     image: giving,
