@@ -1,0 +1,40 @@
+---
+// A list of short news items from src/content/spravy/, newest first: the date, our headline linked to the source,
+// a sentence or two, and the source with its language. Used on the landing page and on /spravy/.
+import { getCollection } from 'astro:content';
+import { copy } from '../lib/copy';
+
+interface Props {
+  /** How many of the newest to show; all of them if left out. */
+  limit?: number;
+  /** The headlines' level: h3 inside a landing-page section, h2 on the page of their own. */
+  level?: 'h2' | 'h3';
+}
+const { limit, level: Heading = 'h3' } = Astro.props;
+const text = copy.news;
+const items = (await getCollection('spravy'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, limit);
+const day = new Intl.DateTimeFormat('sk-SK', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Bratislava' });
+const language = { sk: '', cs: text.in_cs, en: text.in_en };
+---
+
+<ol class="news-list">
+  {
+    items.map(({ data }) => (
+      <li>
+        <time datetime={data.date.toISOString().slice(0, 10)}>{day.format(data.date)}</time>
+        <div>
+          <Heading>
+            <a href={data.url} rel="noopener">{data.title}</a>
+          </Heading>
+          <p>{data.text}</p>
+          <p class="news-source">
+            {data.source}
+            {language[data.language] && `, ${language[data.language]}`}
+          </p>
+        </div>
+      </li>
+    ))
+  }
+</ol>

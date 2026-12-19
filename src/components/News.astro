@@ -1,0 +1,26 @@
+---
+// The landing page's short news, right after the thesis: the newest five from src/content/spravy/ and a link to
+// /spravy/. Left out while there are none. The text is under `news:` in sk.yaml.
+import { getCollection } from 'astro:content';
+import { copy } from '../lib/copy';
+import NewsList from './NewsList.astro';
+
+const text = copy.news;
+const count = (await getCollection('spravy')).length;
+---
+
+{
+  count > 0 && (
+    <section class="band band-tint" id="spravy">
+      <div class="wrap">
+        <header class="band-head">
+          <h2>{text.heading}</h2>
+          <p>{text.intro}</p>
+        </header>
+        <NewsList limit={5} />
+        {count > 5 && <a class="button news-all" href="/spravy/">{text.all}</a>}
+        {count <= 5 && <a class="text-link news-all" href="/spravy/">{text.all}</a>}
+      </div>
+    </section>
+  )
+}

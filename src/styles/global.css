@@ -1854,3 +1854,66 @@ ol {
     width: 100%;
   }
 }
+
+/* ── Short news ────────────────────────────────────────────────────────────── */
+
+/* The date in a column of its own on wide screens, above the headline on narrow ones. */
+.news-list {
+  border-bottom: 2px solid var(--black);
+}
+
+.news-list li {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 6px 32px;
+  padding-block: 18px;
+  border-top: 2px solid var(--black);
+}
+
+.news-list time {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--orange-deep);
+}
+
+.news-list h2,
+.news-list h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.25;
+  text-transform: none;
+}
+
+.news-list h2 a,
+.news-list h3 a {
+  text-decoration: none;
+}
+
+.news-list h2 a:hover,
+.news-list h3 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.news-list li p {
+  max-width: 44rem;
+  margin-top: 6px;
+}
+
+.news-list .news-source {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+.news-all {
+  display: inline-block;
+  margin-top: 24px;
+}
+
+@media (max-width: 700px) {
+  .news-list li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
