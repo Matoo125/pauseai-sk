@@ -1,4 +1,4 @@
-/* The plug animation beside the heading of the events (.plug in Events.astro).
+/* The plug animation in the hero (.plug beside the lead text).
    A friendly little computer is working, the plug pops out, its eyes turn into the pause sign,
    then the camera moves in on the socket: it is the pause mark.
 
@@ -15,7 +15,7 @@
   if (!host) return;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Colours as in src/styles/global.css. The animation sits on the light band of the events.
+  // Colours as in src/styles/global.css. The animation sits on the orange placard.
   var GROUND = '#ffffff', INK = '#000000', DIM = '#b3b1aa', LINE = '#d9d7d1',
     FLOOR = '#b86400', GOLD = '#e06a00', GOLD_LIGHT = '#ff9416';
 
