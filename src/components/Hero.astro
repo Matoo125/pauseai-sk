@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Topbar from './Topbar.astro';
+import drawing from '../assets/hero/kresba.png';
 import { copyFor, type Lang } from '../lib/copy';
 import { joinHrefFor } from '../data/site';
 
@@ -26,12 +28,8 @@ const moreHref = lang === 'en' ? '#what-we-ask' : '/otazky/#preco-pauza';
         </div>
         <p class="hero-note">{hero.movement}</p>
       </div>
-      <!-- Decorative: the plug animation by PauseAI Österreich, see src/scripts/plug.js. -->
-      <div class="plug" aria-hidden="true"></div>
+      <!-- A drawing on the placard's orange; its figures stand on the placard's bottom edge. -->
+      <Image class="hero-drawing" src={drawing} alt="" widths={[440, 660, 880]} sizes="(max-width: 860px) 90vw, 440px" loading="eager" />
     </div>
   </section>
 </div>
-
-<script>
-  import '../scripts/plug.js';
-</script>

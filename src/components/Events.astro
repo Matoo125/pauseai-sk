@@ -30,10 +30,14 @@ const photos = [
 
 <section class:list={['band', { 'band-tint': tint }]} id="akcie">
   <div class="wrap">
-    <header class="band-head">
-      <h2>{events.heading}</h2>
-      <p>{events.intro}</p>
-    </header>
+    <div class="events-top">
+      <header class="band-head">
+        <h2>{events.heading}</h2>
+        <p>{events.intro}</p>
+      </header>
+      <!-- Decorative: the plug animation by PauseAI Österreich, see src/scripts/plug.js. -->
+      <div class="plug" aria-hidden="true"></div>
+    </div>
     <div class="events-next" hidden={upcoming.length === 0}>
       <h3>{events.upcoming}</h3>
       <ul class="events-list">
@@ -63,6 +67,10 @@ const photos = [
     </figure>
   </div>
 </section>
+
+<script>
+  import '../scripts/plug.js';
+</script>
 
 <script is:inline>
   // The site is rebuilt only when it changes, so events that have ended since are moved to the past ones here.
