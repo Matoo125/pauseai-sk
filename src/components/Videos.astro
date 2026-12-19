@@ -9,13 +9,15 @@ import { videos } from '../data/videos';
 
 interface Props {
   lang?: Lang;
+  /** The shaded background; the landing pages alternate plain and shaded sections. */
+  tint?: boolean;
 }
-const { lang = 'sk' } = Astro.props;
+const { lang = 'sk', tint = false } = Astro.props;
 const text = copyFor(lang).videos;
 const credit = (video: (typeof videos)[number]) => (typeof video.credit === 'string' ? video.credit : video.credit[lang]);
 ---
 
-<section class="band band-tint" id="videa">
+<section class:list={['band', { 'band-tint': tint }]} id="videa">
   <div class="wrap">
     <header class="band-head">
       <h2>{text.heading}</h2>

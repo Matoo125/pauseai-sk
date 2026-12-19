@@ -10,7 +10,7 @@ const articles = (await getCollection('clanky', ({ data }) => !data.draft)).sort
   .slice(0, 3);
 ---
 
-<section class="band band-tint" id="informacie-o-ai">
+<section class="band" id="informacie-o-ai">
   <div class="wrap">
     <header class="band-head">
       <h2>{text.heading}</h2>

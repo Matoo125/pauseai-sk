@@ -11,8 +11,10 @@ import EventItem from './EventItem.astro';
 
 interface Props {
   lang?: Lang;
+  /** The shaded background; the landing pages alternate plain and shaded sections. */
+  tint?: boolean;
 }
-const { lang = 'sk' } = Astro.props;
+const { lang = 'sk', tint = false } = Astro.props;
 const { events } = copyFor(lang);
 
 // Split when the site is built; the script below moves what ends later, since the site isn't rebuilt every day.
@@ -26,7 +28,7 @@ const photos = [
 ];
 ---
 
-<section class="band" id="akcie">
+<section class:list={['band', { 'band-tint': tint }]} id="akcie">
   <div class="wrap">
     <header class="band-head">
       <h2>{events.heading}</h2>

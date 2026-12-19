@@ -90,4 +90,19 @@ const clanky = defineCollection({
   }),
 });
 
-export const collections = { tvrdenia, zdroje, otazky, stranky, clanky };
+// Short news: one file per item, named by date. The newest five are on the landing page, all of them on /spravy/.
+// `title` and `text` are our own words, written from the source itself, not from someone's summary of it.
+const spravy = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/spravy' }),
+  schema: z.object({
+    date: z.coerce.date(),
+    title: z.string(),
+    text: z.string(),
+    source: z.string(),
+    url: z.string().url(),
+    /** The language of the source; Slovak needs no note. */
+    language: z.enum(['sk', 'cs', 'en']).default('en'),
+  }),
+});
+
+export const collections = { tvrdenia, zdroje, otazky, stranky, clanky, spravy };

@@ -63,6 +63,21 @@ thesis:
   image_alt: >-
     Kresba uhlíkom: ruky držia svetlú guľu nad tvárou človeka na čiernom pozadí.
 
+# Short news with links to their sources: the newest five on the landing page, right after the thesis,
+# and all of them on /spravy/. The items themselves are in src/content/spravy/.
+news:
+  heading: Čo sa deje
+  intro: >-
+    O rizikách umelej inteligencie sa hovorí každý týždeň, aj mimo nášho hnutia. Vyberáme krátke
+    správy a pri každej odkazujeme na pôvodný zdroj.
+  all: Všetky správy
+  page_heading: Správy
+  page_lead: Krátke správy o umelej inteligencii a jej rizikách, s odkazmi na pôvodné zdroje.
+  page_description: Krátke správy o rizikách umelej inteligencie a o regulácii AI, s odkazmi na pôvodné zdroje.
+  # After the source of an item that isn't in Slovak.
+  in_en: po anglicky
+  in_cs: po česky
+
 # Photos from our events, on the landing page above the sign-up.
 events:
   heading: Stretávame sa naživo

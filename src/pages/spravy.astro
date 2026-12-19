@@ -1,0 +1,12 @@
+---
+// Every short news item from src/content/spravy/, newest first.
+import Page from '../components/Page.astro';
+import NewsList from '../components/NewsList.astro';
+import { copy } from '../lib/copy';
+
+const text = copy.news;
+---
+
+<Page heading={text.page_heading} lead={text.page_lead} description={text.page_description}>
+  <NewsList level="h2" />
+</Page>
