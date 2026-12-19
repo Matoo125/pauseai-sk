@@ -1,0 +1,33 @@
+---
+// The landing page's short film: Do Not Accept, a campaign by MIRI and Don't Panic.
+// Shown as a still until the visitor presses play; the text is under `film:` in the copy files.
+import { copyFor, type Lang } from '../lib/copy';
+import Video from './Video.astro';
+import poster from '../assets/film-do-not-accept.jpg';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'sk' } = Astro.props;
+const { film } = copyFor(lang);
+---
+
+<section class="band band-tint" id="film">
+  <div class="wrap">
+    <header class="band-head">
+      <h2>{film.heading}</h2>
+      <p>{film.lead}</p>
+    </header>
+    <Video
+      youtube="6vxSjxOL8GQ"
+      start={0}
+      poster={poster}
+      caption={film.caption}
+      credit={film.credit}
+      credit_url="https://donotaccept.ai/"
+      play={film.play}
+      note={film.note}
+      wide
+    />
+  </div>
+</section>

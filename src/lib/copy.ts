@@ -24,6 +24,7 @@ export interface Copy {
   hero: { title: string[]; lead: string; cta: string; cta_more: string; movement: string; photo_alt: string };
   thesis: Record<'heading' | 'lead' | 'cta' | 'cta_about' | 'note' | 'image_alt', string>;
   events: { heading: string; intro: string; upcoming: string; photos: Record<'room' | 'horizon' | 'democracy', string>; caption: string; caption_link: string };
+  film: Record<'heading' | 'lead' | 'caption' | 'credit' | 'play' | 'note', string>;
   home_info: Record<'heading' | 'intro' | 'claims_heading' | 'claims_button' | 'articles_heading' | 'articles_button', string>;
   articles: Record<'heading' | 'lead' | 'description' | 'read' | 'all' | 'published' | 'feedback', string>;
   evidence_page: {
