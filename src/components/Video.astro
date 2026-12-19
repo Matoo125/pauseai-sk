@@ -10,24 +10,30 @@ interface Props {
   start: number;
   poster: ImageMetadata;
   caption: string;
+  /** Optional: shown in bold on its own line above the caption. */
+  title?: string;
   credit: string;
   credit_url: string;
-  /** The button and the note under the video; Slovak unless given. */
+  /** The button and the note under the video; Slovak unless given, and an empty note leaves it out. */
   play?: string;
   note?: string;
-  /** Use the full width of the page instead of the text's. */
-  wide?: boolean;
+  /** text: as wide as the text; wide: the page's full width. */
+  layout?: 'text' | 'wide';
 }
-const { youtube, start, poster, caption, credit, credit_url } = Astro.props;
-const { play = copy.evidence_page.video_play, note = copy.evidence_page.video_note, wide = false } = Astro.props;
+const { youtube, start, poster, caption, title, credit, credit_url } = Astro.props;
+const { play = copy.evidence_page.video_play, note = copy.evidence_page.video_note, layout = 'text' } = Astro.props;
+const sizes = {
+  text: '(max-width: 800px) 100vw, 720px',
+  wide: '(max-width: 1200px) 100vw, 1120px',
+}[layout];
 const embed = `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&start=${start}&rel=0`;
 const watch = `https://www.youtube.com/watch?v=${youtube}&t=${start}s`;
 ---
 
-<figure class:list={['video', { 'video-wide': wide }]}>
+<figure class:list={['video', layout !== 'text' && `video-${layout}`]}>
   <div class="video-frame">
-    <button type="button" class="video-play" data-embed={embed} data-title={caption}>
-      <Image src={poster} alt="" widths={[480, 800, 1280]} sizes={wide ? '(max-width: 1200px) 100vw, 1120px' : '(max-width: 800px) 100vw, 720px'} />
+    <button type="button" class="video-play" data-embed={embed} data-title={title ?? caption}>
+      <Image src={poster} alt="" widths={[480, 800, 1280]} sizes={sizes} />
       <span class="video-button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
         {play}
@@ -35,7 +41,8 @@ const watch = `https://www.youtube.com/watch?v=${youtube}&t=${start}s`;
     </button>
   </div>
   <figcaption>
-    {caption} <a href={credit_url}>{credit}</a>. {note}
+    {title && <strong class="video-title">{title}</strong>}
+    {caption} <a href={credit_url}>{credit}</a>.{note && ` ${note}`}
     <noscript><a href={watch}>YouTube</a></noscript>
   </figcaption>
 </figure>

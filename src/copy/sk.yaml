@@ -88,16 +88,14 @@ events:
   caption: Bratislava, 26. novembra 2026. Večer prednášok s kolegami z PauseAI Česko.
   caption_link: Fotky a ďalšie z večera nájdeš na Instagrame Bratislavského krúžku.
 
-# A short film on the landing page, between the events and the sign-up.
-film:
-  heading: Podmienky, s ktorými sme nesúhlasili
-  lead: >-
-    Firmy, ktoré vyvíjajú AI, stavajú našu budúcnosť podľa vlastných pravidiel. Nikto sa nás
-    nepýtal na súhlas.
-  caption: „AI companies are building our future on their terms“, po anglicky.
-  credit: Do Not Accept, kampaň MIRI a Don't Panic
+# The videos on the landing page, between the events and the sign-up: one large player and the
+# thumbnails of all of them under it. The videos themselves are in src/data/videos.ts.
+videos:
+  heading: Videá o rizikách AI
+  # Read out by screen readers for the row of thumbnails.
+  choose: Vyber video
   play: Prehrať video
-  note: Video sa načíta z YouTube až po kliknutí.
+  note: Videá sa načítajú z YouTube až po kliknutí.
 
 # The landing page's section about what there is to read: the claims on /informacie/ (the list
 # is filled in from src/content/tvrdenia/) and the articles (from src/content/clanky/).
