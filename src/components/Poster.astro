@@ -1,0 +1,28 @@
+---
+// A poster to print or pass on (src/assets/plagat-robot.jpg), shown on its own beside a download link.
+// The link leads to the file itself, under 1 MB, sharp enough to print at A4.
+import { Image } from 'astro:assets';
+import poster from '../assets/plagat-robot.jpg';
+import { copy } from '../lib/copy';
+
+interface Props {
+  /** The shaded background; the landing pages alternate plain and shaded sections. */
+  tint?: boolean;
+}
+const { tint = false } = Astro.props;
+const text = copy.poster;
+---
+
+<section class:list={['band', { 'band-tint': tint }]} id="plagat">
+  <div class="wrap poster">
+    <a class="poster-image" href={poster.src}>
+      <Image src={poster} alt={text.alt} widths={[440, 660, 880]} sizes="(max-width: 860px) 100vw, 440px" />
+    </a>
+    <div class="poster-text">
+      <h2>{text.heading}</h2>
+      <p>{text.text}</p>
+      <a class="button" href={poster.src} download="pauseai-sk-plagat.jpg">{text.button}</a>
+      <small>{text.file}</small>
+    </div>
+  </div>
+</section>

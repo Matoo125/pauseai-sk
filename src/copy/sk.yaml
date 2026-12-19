@@ -65,6 +65,19 @@ thesis:
 
 # Short news with links to their sources: the newest five on the landing page, right after the thesis,
 # and all of them on /spravy/. The items themselves are in src/content/spravy/.
+poster:
+  heading: Plagát
+  text: >-
+    Vytlač si ho a vyves v škole, v práci alebo na nástenke vo vchode. Alebo ho pošli ďalej.
+  button: Stiahnuť plagát
+  # After the button: the file's format and size.
+  file: JPG, 0,4 MB
+  alt: >-
+    Kreslený plagát PauseAI Slovensko: robot s ľudským mozgom si kladie otázky. Je AI budúcnosť naozaj
+    nevyhnutná? Prečo si myslíme, že AI predstavuje pre ľudstvo väčšie riziko ako nukleárna vojna? Ako sa
+    zapojiť do hnutia, ktoré chce zastaviť vývoj pokročilých modelov AI? Dole: Aj ty môžeš prispieť
+    k bezpečnejšej budúcnosti. Pridaj sa k nám: pauseai.sk.
+
 news:
   heading: Čo sa deje
   intro: >-

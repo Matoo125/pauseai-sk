@@ -25,6 +25,7 @@ export interface Copy {
   thesis: Record<'heading' | 'lead' | 'cta' | 'cta_about' | 'note' | 'image_alt', string>;
   events: { heading: string; intro: string; upcoming: string; past: string; past_link: string; photos: Record<'room' | 'horizon' | 'democracy', string>; caption: string; caption_link: string };
   videos: Record<'heading' | 'choose' | 'play' | 'note', string>;
+  poster: Record<'heading' | 'text' | 'button' | 'file' | 'alt', string>;
   news: Record<'heading' | 'intro' | 'all' | 'page_heading' | 'page_lead' | 'page_description' | 'in_en' | 'in_cs', string>;
   home_info: Record<'heading' | 'intro' | 'claims_heading' | 'claims_button' | 'articles_heading' | 'articles_button', string>;
   articles: Record<'heading' | 'lead' | 'description' | 'read' | 'all' | 'published' | 'feedback', string>;

@@ -308,6 +308,45 @@ ol {
   height: 100%;
 }
 
+/* The poster (Poster.astro): the picture on its own, the download beside it. */
+.poster {
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 88px);
+  align-items: center;
+}
+
+.poster-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
+}
+
+.poster-text p {
+  max-width: 32rem;
+  margin-block: 18px 28px;
+  font-size: 1.1875rem;
+  color: var(--ink-soft);
+}
+
+.poster-text small {
+  display: block;
+  margin-top: 12px;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 860px) {
+  .poster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .poster-image {
+    max-width: 440px;
+  }
+}
+
 /* ── Bands ─────────────────────────────────────────────────────────────────── */
 
 .band {
