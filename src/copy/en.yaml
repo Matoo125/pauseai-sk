@@ -87,6 +87,16 @@ about:
     Our own articles, data and sources are in Slovak:
     [Informácie](/informacie/), [Články](/clanky/), [Otázky](/otazky/), [Kto sme](/kto-sme/).
 
+# A short film on the landing page, between the events and the sign-up.
+film:
+  heading: Terms nobody agreed to
+  lead: >-
+    AI companies are building our future on their own terms. Nobody asked for our consent.
+  caption: “AI companies are building our future on their terms”.
+  credit: Do Not Accept, a campaign by MIRI and Don't Panic
+  play: Play video
+  note: The video loads from YouTube only when you press play.
+
 events:
   heading: We meet in person
   intro: >-

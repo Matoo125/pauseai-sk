@@ -776,6 +776,11 @@ ol {
   margin: 0 0 clamp(28px, 4vw, 40px);
 }
 
+.video-wide {
+  max-width: none;
+  margin-bottom: 0;
+}
+
 .video-frame {
   aspect-ratio: 16 / 9;
   background: var(--black);

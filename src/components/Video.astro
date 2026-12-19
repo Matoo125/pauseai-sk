@@ -12,25 +12,30 @@ interface Props {
   caption: string;
   credit: string;
   credit_url: string;
+  /** The button and the note under the video; Slovak unless given. */
+  play?: string;
+  note?: string;
+  /** Use the full width of the page instead of the text's. */
+  wide?: boolean;
 }
 const { youtube, start, poster, caption, credit, credit_url } = Astro.props;
-const text = copy.evidence_page;
+const { play = copy.evidence_page.video_play, note = copy.evidence_page.video_note, wide = false } = Astro.props;
 const embed = `https://www.youtube-nocookie.com/embed/${youtube}?autoplay=1&start=${start}&rel=0`;
 const watch = `https://www.youtube.com/watch?v=${youtube}&t=${start}s`;
 ---
 
-<figure class="video">
+<figure class:list={['video', { 'video-wide': wide }]}>
   <div class="video-frame">
     <button type="button" class="video-play" data-embed={embed} data-title={caption}>
-      <Image src={poster} alt="" widths={[480, 800, 1280]} sizes="(max-width: 800px) 100vw, 720px" />
+      <Image src={poster} alt="" widths={[480, 800, 1280]} sizes={wide ? '(max-width: 1200px) 100vw, 1120px' : '(max-width: 800px) 100vw, 720px'} />
       <span class="video-button">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
-        {text.video_play}
+        {play}
       </span>
     </button>
   </div>
   <figcaption>
-    {caption} <a href={credit_url}>{credit}</a>. {text.video_note}
+    {caption} <a href={credit_url}>{credit}</a>. {note}
     <noscript><a href={watch}>YouTube</a></noscript>
   </figcaption>
 </figure>
