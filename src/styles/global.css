@@ -294,7 +294,24 @@ ol {
   font-size: 0.9375rem;
 }
 
-/* The plug animation (src/scripts/plug.js). */
+/* The drawing beside the lead text: it sits on the placard's bottom edge, so the figures stand on it. */
+.hero-drawing {
+  display: block;
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+}
+
+/* The plug animation (src/scripts/plug.js), beside the heading of the events. */
+.events-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+  gap: clamp(24px, 5vw, 64px);
+  align-items: start;
+}
+
 .plug {
   width: 100%;
   aspect-ratio: 3 / 2;
@@ -1713,9 +1730,17 @@ ol {
     padding-bottom: 0;
   }
 
+  .events-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero-drawing {
+    max-width: 360px;
+  }
+
   .plug {
-    max-width: 420px;
-    margin-bottom: 24px;
+    max-width: 360px;
+    margin-bottom: 32px;
   }
 
   .events-photos {
