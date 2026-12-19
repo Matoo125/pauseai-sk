@@ -41,7 +41,7 @@ The pages:
 | The reading list | one Markdown file per book or report in `src/content/zdroje/` (covers in `covers/`) |
 | The about page | `src/content/stranky/kto-sme.md` |
 | Menu links, form endpoint, WhatsApp link, sister sites | `src/data/site.ts` |
-| Upcoming events | `src/data/events.ts`; an event leaves the page by itself once it is over |
+| Events | `src/data/events.ts`; once an event is over it moves by itself into the closed list of past events |
 | The film on the landing page | `src/components/Film.astro`; its text is under `film:` in `sk.yaml` and `en.yaml` |
 | Event photos | `src/assets/akcie/`, listed in `src/components/Events.astro` |
 | Portraits on the about page | `src/assets/ludia/`, placed in `src/content/stranky/kto-sme.md` |
