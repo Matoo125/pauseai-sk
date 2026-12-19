@@ -1,0 +1,45 @@
+---
+// One event in the landing page's lists (src/components/Events.astro): when, the invitation's picture, what and where.
+// A past event's link says "Stránka akcie" instead of inviting people to register.
+import { Image } from 'astro:assets';
+import { copyFor, type Lang } from '../lib/copy';
+import type { UpcomingEvent } from '../data/events';
+
+interface Props {
+  event: UpcomingEvent;
+  lang: Lang;
+  past?: boolean;
+}
+const { event, lang, past = false } = Astro.props;
+const text = copyFor(lang).events;
+
+// "štvrtok 3. decembra, 18:00" / "Thursday 3 December, 18:00", in Slovak time.
+const zone = 'Europe/Bratislava';
+const locale = lang === 'en' ? 'en-GB' : 'sk-SK';
+const day = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', timeZone: zone });
+const time = new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: zone });
+const when =
+  'repeats' in event
+    ? event.repeats[lang]
+    : `${day.format(new Date(event.start)).replace(',', '')}, ${time.format(new Date(event.start))}`;
+---
+
+<li data-end={'end' in event ? event.end : undefined} data-past-link={text.past_link}>
+  <p class="events-when">{when}</p>
+  {
+    event.image ? (
+      <a class="events-image" href={event.url} rel="noopener" tabindex="-1" aria-hidden="true">
+        <Image src={event.image} alt="" width={160} densities={[1, 2, 3]} />
+      </a>
+    ) : (
+      <span class="events-image" />
+    )
+  }
+  <div>
+    <h4>{typeof event.title === 'string' ? event.title : event.title[lang]}</h4>
+    <p>{event.about[lang]}</p>
+    <p class="events-place">
+      {event.place[lang]} · <a class="events-link" href={event.url} rel="noopener">{past ? text.past_link : event.link[lang]}</a>
+    </p>
+  </div>
+</li>

@@ -1240,12 +1240,12 @@ ol {
   margin-bottom: clamp(36px, 5vw, 56px);
 }
 
-.events-next ul {
+.events-list {
   margin-top: 14px;
   border-bottom: 2px solid var(--black);
 }
 
-.events-next li {
+.events-list li {
   display: grid;
   grid-template-columns: 13rem 10rem minmax(0, 1fr);
   gap: 10px 32px;
@@ -1261,17 +1261,17 @@ ol {
   color: var(--orange-deep);
 }
 
-.events-next h4 {
+.events-list h4 {
   font-size: clamp(1.375rem, 2.2vw, 1.625rem);
   line-height: 1.2;
 }
 
-.events-next li div p {
+.events-list li div p {
   max-width: 44rem;
   margin-top: 6px;
 }
 
-.events-next .events-place {
+.events-list .events-place {
   font-size: 0.9375rem;
   color: var(--ink-soft);
 }
@@ -1281,8 +1281,29 @@ ol {
   height: auto;
 }
 
+/* Events that are over: closed until someone opens them. */
+.events-past {
+  margin-bottom: clamp(36px, 5vw, 56px);
+}
+
+.events-past summary {
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.events-past summary::marker {
+  color: var(--orange-deep);
+}
+
+.events-past .events-when {
+  color: var(--ink-soft);
+}
+
 @media (max-width: 860px) {
-  .events-next li {
+  .events-list li {
     grid-template-columns: minmax(0, 1fr);
   }
 

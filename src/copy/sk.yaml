@@ -71,6 +71,9 @@ events:
     a diskusie, na ktoré môže prísť každý.
   # Heading above the list of upcoming events; the events themselves are in src/data/events.ts.
   upcoming: Najbližšie akcie
+  # The collapsed list of events that are over, and what each one's link says there.
+  past: Minulé akcie
+  past_link: Stránka akcie
   # Descriptions of the photos for people who can't see them.
   photos:
     room: >-

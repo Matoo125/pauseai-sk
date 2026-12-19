@@ -1,5 +1,6 @@
-// Upcoming events, shown on the landing page above the photos (src/components/Events.astro).
-// An event disappears from the page by itself once its `end` has passed; delete it here later.
+// Our events, shown on the landing page above the photos (src/components/Events.astro).
+// Once its `end` has passed, an event moves by itself into the collapsed list of past events, newest first.
+// Keep it here; it is the page's event history.
 //
 //   start, end   date and time with the Slovak offset: +01:00 in winter, +02:00 in summer
 //   repeats      for a regular meeting, in place of start and end: when it takes place
@@ -8,6 +9,7 @@
 import type { ImageMetadata } from 'astro';
 import rationality from '../assets/akcie/pozvanky/2026-12-03-umenie-racionality.jpg';
 import giving from '../assets/akcie/pozvanky/2026-12-17-effective-giving-party.jpg';
+import countryCall from '../assets/akcie/pozvanky/2026-12-30-prvy-hovor-pauseai-slovensko.jpg';
 import { whatsappHref } from './site';
 
 interface Text {
@@ -26,7 +28,7 @@ export type UpcomingEvent = {
   image?: ImageMetadata;
 } & ({ start: string; end: string } | { repeats: Text });
 
-export const upcoming: UpcomingEvent[] = [
+export const events: UpcomingEvent[] = [
   {
     start: '2026-12-03T18:00:00+01:00',
     end: '2026-12-03T22:00:00+01:00',
@@ -51,6 +53,19 @@ export const upcoming: UpcomingEvent[] = [
     },
     url: 'https://luma.com/nnaorwtx',
     image: giving,
+    link: { sk: 'Podrobnosti a registrácia', en: 'Details and registration' },
+  },
+  {
+    start: '2026-12-30T18:00:00+01:00',
+    end: '2026-12-30T19:00:00+01:00',
+    title: { sk: 'Prvý celoslovenský hovor PauseAI', en: 'PauseAI Slovakia first country call' },
+    place: { sk: 'Online, Google Meet', en: 'Online, Google Meet' },
+    about: {
+      sk: 'Otvorený hovor s medzinárodným tímom PauseAI o tom, ako by mohla vyzerať oficiálna slovenská skupina hnutia. Netreba žiadne odborné znalosti, stačí zvedavosť a otázky. Organizuje Irina Tavera z vedenia PauseAI. V angličtine.',
+      en: "An open call with the PauseAI international team about what an official Slovak country group could look like. No expertise needed, just curiosity and questions. Hosted by Irina Tavera, PauseAI's organizing director. In English.",
+    },
+    url: 'https://luma.com/3e4a2uez',
+    image: countryCall,
     link: { sk: 'Podrobnosti a registrácia', en: 'Details and registration' },
   },
   {
