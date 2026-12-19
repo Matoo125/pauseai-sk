@@ -1,6 +1,9 @@
 ---
 // A subpage: the orange header with a title and lead, then the page's own content.
 // The lead may carry [links](url); the description falls back to the lead without them.
+// An optional drawing stands on the header's bottom edge, beside the text.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import Topbar from './Topbar.astro';
 import Footer from './Footer.astro';
@@ -10,17 +13,22 @@ interface Props {
   heading: string;
   lead: string;
   description?: string;
+  /** A drawing on the placard's orange, its figures cut off at the bottom. */
+  image?: ImageMetadata;
 }
-const { heading, lead } = Astro.props;
+const { heading, lead, image } = Astro.props;
 const description = Astro.props.description ?? lead.replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1');
 ---
 
 <Base title={`${heading} — ${copy.site.name}`} description={description}>
   <div class="placard">
     <Topbar />
-    <div class="wrap page-head">
-      <h1>{heading}</h1>
-      <p set:html={rich(lead)} />
+    <div class:list={['wrap', 'page-head', { 'page-head-image': image }]}>
+      <div>
+        <h1>{heading}</h1>
+        <p set:html={rich(lead)} />
+      </div>
+      {image && <Image class="page-head-drawing" src={image} alt="" widths={[380, 570, 760]} sizes="(max-width: 860px) 80vw, 380px" loading="eager" />}
     </div>
   </div>
 

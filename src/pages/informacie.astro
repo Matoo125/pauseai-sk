@@ -4,6 +4,7 @@
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Page from '../components/Page.astro';
+import drawing from '../assets/informacie-kresba.png';
 import Figures from '../components/Figures.astro';
 import Video from '../components/Video.astro';
 import ChartTips from '../components/charts/ChartTips.astro';
@@ -47,7 +48,7 @@ const reading = (await getCollection('zdroje')).sort(
 );
 ---
 
-<Page heading={text.heading} lead={text.lead} description={text.description}>
+<Page heading={text.heading} lead={text.lead} description={text.description} image={drawing}>
   <div class="with-sidebar">
   <nav class="contents" aria-label={text.contents}>
     <p class="contents-title">{text.contents}</p>
