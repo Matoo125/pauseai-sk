@@ -1,0 +1,93 @@
+---
+// The landing page's videos (src/data/videos.ts): one large player with the first of them, and a thumbnail of each
+// under it; a click on a thumbnail plays that video in the player. Without JavaScript the thumbnails link to YouTube.
+// The section's text is under `videos:` in the copy files.
+import { Image } from 'astro:assets';
+import { copyFor, type Lang } from '../lib/copy';
+import Video from './Video.astro';
+import { videos } from '../data/videos';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'sk' } = Astro.props;
+const text = copyFor(lang).videos;
+const credit = (video: (typeof videos)[number]) => (typeof video.credit === 'string' ? video.credit : video.credit[lang]);
+---
+
+<section class="band band-tint" id="videa">
+  <div class="wrap">
+    <header class="band-head">
+      <h2>{text.heading}</h2>
+    </header>
+    <div class="video-stage">
+      {
+        videos.map((video, i) => (
+          <div class="video-slide" data-video={video.youtube} hidden={i > 0}>
+            <Video
+              youtube={video.youtube}
+              start={0}
+              poster={video.poster}
+              title={video.title[lang]}
+              caption={video.about[lang]}
+              credit={credit(video)}
+              credit_url={video.credit_url}
+              play={text.play}
+              note=""
+              layout="wide"
+            />
+          </div>
+        ))
+      }
+    </div>
+    <ul class="video-thumbs" aria-label={text.choose}>
+      {
+        videos.map((video, i) => (
+          <li>
+            <a
+              class="video-thumb"
+              href={`https://www.youtube.com/watch?v=${video.youtube}`}
+              data-video={video.youtube}
+              aria-current={i === 0 ? 'true' : undefined}
+            >
+              <Image src={video.poster} alt="" widths={[240, 480]} sizes="(max-width: 700px) 42vw, 210px" />
+              <span>
+                {video.title[lang]}
+                <small>{credit(video)}</small>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="video-gallery-note">{text.note}</p>
+  </div>
+</section>
+
+<script>
+  // A thumbnail puts its video in the player and starts it. The one that was playing is stopped by putting its
+  // still and play button back, which Video.astro's own script turns into the player again on the next press.
+  for (const section of document.querySelectorAll<HTMLElement>('#videa')) {
+    const slides = [...section.querySelectorAll<HTMLElement>('.video-slide')];
+    const thumbs = [...section.querySelectorAll<HTMLAnchorElement>('.video-thumb')];
+    const buttons = new Map(slides.map((slide) => [slide, slide.querySelector<HTMLButtonElement>('.video-play')!]));
+    const stage = section.querySelector<HTMLElement>('.video-stage')!;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    for (const thumb of thumbs) {
+      thumb.addEventListener('click', (event) => {
+        event.preventDefault();
+        for (const slide of slides) {
+          const frame = slide.querySelector('iframe');
+          if (frame) frame.replaceWith(buttons.get(slide)!);
+          slide.hidden = slide.dataset.video !== thumb.dataset.video;
+        }
+        for (const other of thumbs) other.toggleAttribute('aria-current', other === thumb);
+        thumb.setAttribute('aria-current', 'true');
+        if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+        const shown = slides.find((slide) => !slide.hidden)!;
+        buttons.get(shown)!.click();
+      });
+    }
+  }
+</script>

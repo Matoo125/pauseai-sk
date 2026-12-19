@@ -42,7 +42,7 @@ The pages:
 | The about page | `src/content/stranky/kto-sme.md` |
 | Menu links, form endpoint, WhatsApp link, sister sites | `src/data/site.ts` |
 | Events | `src/data/events.ts`; once an event is over it moves by itself into the closed list of past events |
-| The film on the landing page | `src/components/Film.astro`; its text is under `film:` in `sk.yaml` and `en.yaml` |
+| Videos on the landing page | the list in `src/data/videos.ts`; the first plays large when the page opens; the section's text is under `videos:` in `sk.yaml` and `en.yaml` |
 | Event photos | `src/assets/akcie/`, listed in `src/components/Events.astro` |
 | Portraits on the about page | `src/assets/ludia/`, placed in `src/content/stranky/kto-sme.md` |
 | Colours, type, layout | `src/styles/global.css` |
