@@ -41,7 +41,7 @@ The pages:
 | The reading list | one Markdown file per book or report in `src/content/zdroje/` (covers in `covers/`) |
 | The about page | `src/content/stranky/kto-sme.md` |
 | Menu links, form endpoint, WhatsApp link, sister sites | `src/data/site.ts` |
-| Short news | one Markdown file per item in `src/content/spravy/`, named by its date; the newest five are on the landing page |
+| Short news | one Markdown file per item in `src/content/spravy/`, named by its date; the newest five are on the landing page; a source's icon is `src/assets/zdroje/<host>.png` (the link's host without `www.`, 64 px) |
 | Events | `src/data/events.ts`; once an event is over it moves by itself into the closed list of past events |
 | Videos on the landing page | the list in `src/data/videos.ts`; the first plays large when the page opens; the section's text is under `videos:` in `sk.yaml` and `en.yaml` |
 | Event photos | `src/assets/akcie/`, listed in `src/components/Events.astro` |
