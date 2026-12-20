@@ -1,7 +1,9 @@
 ---
 // A list of short news items from src/content/spravy/, newest first: the date, our headline linked to the source,
-// a sentence or two, and the source with its language. Used on the landing page and on /spravy/.
+// a sentence or two, and the source with its icon and language. Used on the landing page and on /spravy/.
+// A source's icon is src/assets/zdroje/<the link's host, without www.>.png; without one, the source has none.
 import { getCollection } from 'astro:content';
+import type { ImageMetadata } from 'astro';
 import { copy } from '../lib/copy';
 
 interface Props {
@@ -17,11 +19,15 @@ const items = (await getCollection('spravy'))
   .slice(0, limit);
 const day = new Intl.DateTimeFormat('sk-SK', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Bratislava' });
 const language = { sk: '', cs: text.in_cs, en: text.in_en };
+const icons = import.meta.glob<{ default: ImageMetadata }>('../assets/zdroje/*.png', { eager: true });
+const iconFor = (url: string) => icons[`../assets/zdroje/${new URL(url).hostname.replace(/^www\./, '')}.png`]?.default;
 ---
 
 <ol class="news-list">
   {
-    items.map(({ data }) => (
+    items.map(({ data }) => {
+      const icon = iconFor(data.url);
+      return (
       <li>
         <time datetime={data.date.toISOString().slice(0, 10)}>{day.format(data.date)}</time>
         <div>
@@ -30,11 +36,13 @@ const language = { sk: '', cs: text.in_cs, en: text.in_en };
           </Heading>
           <p>{data.text}</p>
           <p class="news-source">
+            {icon && <img src={icon.src} width="20" height="20" alt="" loading="lazy" />}
             {data.source}
             {language[data.language] && `, ${language[data.language]}`}
           </p>
         </div>
       </li>
-    ))
+      );
+    })
   }
 </ol>

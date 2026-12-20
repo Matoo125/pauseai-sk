@@ -1976,8 +1976,16 @@ ol {
 }
 
 .news-list .news-source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-size: 0.9375rem;
   color: var(--ink-soft);
+}
+
+.news-source img {
+  flex: none;
+  border-radius: 4px;
 }
 
 .news-all {
