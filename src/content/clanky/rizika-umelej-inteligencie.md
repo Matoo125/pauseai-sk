@@ -117,7 +117,8 @@ tvrdení [AI sa už používa aj pri útokoch](/informacie/#utoky).
 Ak vznikne systém vo všetkom schopnejší než ľudia, musíme si byť istí, že bude chcieť to, čo
 chceme my. Ako to zaručiť, zatiaľ nikto nevie. Hovorí sa tomu problém zarovnania (alignment).
 V prieskume medzi 2 778 výskumníkmi AI dalo 38 až 51 % opýtaných aspoň desaťpercentnú šancu, že
-pokročilá AI povedie k následkom takým zlým ako vyhynutie ľudstva. Vyhlásenie, že toto riziko
+pokročilá AI povedie k následkom takým zlým ako vyhynutie ľudstva
+([Grace a kol., 2024](https://arxiv.org/abs/2401.02843)). Vyhlásenie, že toto riziko
 má byť globálnou prioritou, podpísali aj šéfovia firiem, ktoré tieto systémy vyvíjajú. Viac pri
 tvrdení [Obavy majú samotní odborníci](/informacie/#obavy).
 
