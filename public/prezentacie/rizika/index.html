@@ -193,6 +193,8 @@ aside{display:none}
 section ul{margin:0;padding-left:1.1em}
 section p,section h1,section h2,section h3{margin:0}
 #hint{position:fixed;right:12px;bottom:8px;color:#888;font:14px sans-serif}
+#hint .touch{display:none}
+@media (hover:none) and (pointer:coarse){#hint .keys{display:none}#hint .touch{display:inline}}
 @media print{
  @page{size:1920px 1080px;margin:0}
  html,body{overflow:visible;height:auto;background:none}
@@ -508,7 +510,7 @@ section p,section h1,section h2,section h3{margin:0}
 </div>
 </section>
 </div>
-<div id="hint">← → · F celá obrazovka</div>
+<div id="hint"><span class="keys">← → · F celá obrazovka</span><span class="touch">Potiahnite prstom ← →</span></div>
 <script>
 const S=[...document.querySelectorAll('#stage section')],st=document.getElementById('stage');
 let i=Math.max(0,S.findIndex(s=>'#'+s.id===location.hash));
