@@ -153,3 +153,5 @@ kontroluje. Preto žiadame pozastaviť tréning ešte výkonnejších systémov,
 ako tieto riziká zvládnuť ([Prečo pauza?](/otazky/#preco-pauza),
 [Ako chceme pauzu dosiahnuť](/clanky/ako-chceme-pauzu-dosiahnut/)). Čo sa dá urobiť už teraz, je
 v článku [10 nápadov k bezpečnej AI](/clanky/10-napadov-k-bezpecnej-ai/).
+
+Obsah článku je aj ako [prezentácia](/prezentacie/rizika/) na prednášky a diskusie.
