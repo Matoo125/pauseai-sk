@@ -63,8 +63,7 @@ thesis:
   image_alt: >-
     Kresba uhlíkom: ruky držia svetlú guľu nad tvárou človeka na čiernom pozadí.
 
-# Short news with links to their sources: the newest five on the landing page, right after the thesis,
-# and all of them on /spravy/. The items themselves are in src/content/spravy/.
+# The poster to print, on the landing page above the sign-up; the picture is src/assets/plagat-robot.jpg.
 poster:
   heading: Plagát
   text: >-
@@ -78,6 +77,8 @@ poster:
     zapojiť do hnutia, ktoré chce zastaviť vývoj pokročilých modelov AI? Dole: Aj ty môžeš prispieť
     k bezpečnejšej budúcnosti. Pridaj sa k nám: pauseai.sk.
 
+# Short news with links to their sources: the newest five on the landing page, right after the thesis,
+# and all of them on /spravy/. The items themselves are in src/content/spravy/.
 news:
   heading: Čo sa deje
   intro: >-

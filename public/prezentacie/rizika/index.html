@@ -1,8 +1,12 @@
 <!doctype html>
 <html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Riziká umelej inteligencie</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700&family=Roboto+Slab:wght@400;600&display=swap">
 <style>
+/* The same fonts as the rest of the site (from @fontsource), kept here so that the deck asks no other server for them. */
+@font-face{font-family:'Saira Condensed';font-weight:700;font-display:swap;src:url(fonts/saira-condensed-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Saira Condensed';font-weight:700;font-display:swap;src:url(fonts/saira-condensed-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Roboto Slab';font-weight:100 900;font-display:swap;src:url(fonts/roboto-slab-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Roboto Slab';font-weight:100 900;font-display:swap;src:url(fonts/roboto-slab-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 html,body{margin:0;height:100%;background:#000;overflow:hidden}
 /* PauseAI Slovensko: the look of pauseai.sk. Type scale: 160 / 96 / 44 / 36 / 32. */
 body {
@@ -121,6 +125,9 @@ h3 { font-size: 44px; }
   color: #ff9416;
 }
 
+/* For a word that would run over the panel's padding at 96. */
+.num-long { font-size: 84px; }
+
 .cap {
   font-size: 36px;
   line-height: 1.35;
@@ -186,6 +193,7 @@ h3 { font-size: 44px; }
   color: #f4f3f0;
 }
 
+section a{color:inherit;text-underline-offset:.15em}
 #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
 #stage section{display:none;box-sizing:border-box;width:1920px;height:1080px;margin:0;overflow:hidden}
 #stage section.on{display:block}
@@ -193,11 +201,13 @@ aside{display:none}
 section ul{margin:0;padding-left:1.1em}
 section p,section h1,section h2,section h3{margin:0}
 #hint{position:fixed;right:12px;bottom:8px;color:#888;font:14px sans-serif}
-#hint .touch{display:none}
+#hint .touch,#hint .turn{display:none}
 @media (hover:none) and (pointer:coarse){#hint .keys{display:none}#hint .touch{display:inline}}
+@media (hover:none) and (pointer:coarse) and (orientation:portrait){#hint .turn{display:inline}}
 @media print{
  @page{size:1920px 1080px;margin:0}
  html,body{overflow:visible;height:auto;background:none}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  #stage{position:static;transform:none!important;width:auto;height:auto}
  #stage section{display:block;page-break-after:always}
  #hint{display:none}
@@ -265,7 +275,7 @@ section p,section h1,section h2,section h3{margin:0}
 <div class="panel">
 <p class="num">2 dni</p>
 <p class="cap">pred voľbami v septembri 2023 sa šírila falošná nahrávka Michala Šimečku. AFP v nej našla stopy úpravy pomocou AI.</p>
-<p class="src">Zdroj: Wired, AFP</p>
+<p class="src">Zdroj: <a href="https://www.wired.com/story/slovakias-election-deepfakes-show-ai-is-a-danger-to-democracy/">Wired</a>, AFP</p>
 </div>
 </div>
 <aside>Nahrávka sa šírila počas volebného moratória, keď sa na ňu nedalo poriadne reagovať. https://www.wired.com/story/slovakias-election-deepfakes-show-ai-is-a-danger-to-democracy/</aside>
@@ -281,7 +291,7 @@ section p,section h1,section h2,section h3{margin:0}
 <p class="line">Podvodné telefonáty hlasom príbuzného</p>
 <p class="line">Falošné intímne zábery</p>
 <p class="line">Vydieranie</p>
-<p class="src">Zdroj: AI Incident Database</p>
+<p class="src">Zdroj: <a href="https://incidentdatabase.ai/">AI Incident Database</a></p>
 </div>
 </div>
 <aside>https://incidentdatabase.ai/</aside>
@@ -298,7 +308,7 @@ section p,section h1,section h2,section h3{margin:0}
 <p class="cap">zrušil nástroj na výber uchádzačov, ktorý znevýhodňoval ženy</p>
 <p class="num-sm">USA</p>
 <p class="cap">algoritmus v nemocniciach odporúčal černošským pacientom ďalšiu starostlivosť menej často než rovnako chorým bielym</p>
-<p class="src">Zdroj: Reuters; Science, 2019</p>
+<p class="src">Zdroj: <a href="https://www.reuters.com/article/us-amazon-com-jobs-automation-insight-idUSKCN1MK08G">Reuters</a>; <a href="https://www.science.org/doi/full/10.1126/science.aax2342">Science, 2019</a></p>
 </div>
 </div>
 <aside>https://www.reuters.com/article/us-amazon-com-jobs-automation-insight-idUSKCN1MK08G a https://www.science.org/doi/full/10.1126/science.aax2342</aside>
@@ -313,7 +323,7 @@ section p,section h1,section h2,section h3{margin:0}
 <div class="panel">
 <p class="num">79 %</p>
 <p class="cap">Slovákov si myslí, že pre roboty a AI zanikne viac pracovných miest, než vznikne.</p>
-<p class="src">Viac: pauseai.sk/informacie/#praca</p>
+<p class="src">Viac: <a href="/informacie/#praca">pauseai.sk/informacie/#praca</a></p>
 </div>
 </div>
 <aside>Čo o dopade na trh práce vieme a čo nie, rozoberáme pri tvrdení „Zmeny na trhu práce môžu prísť rýchlo“ na pauseai.sk/informacie.</aside>
@@ -328,7 +338,7 @@ section p,section h1,section h2,section h3{margin:0}
 <div class="panel">
 <p class="num">0,15 %</p>
 <p class="cap">týždenných používateľov ChatGPT vedie rozhovory s výslovnými znakmi plánovania samovraždy (odhad OpenAI).</p>
-<p class="src">Zdroj: OpenAI, 2025</p>
+<p class="src">Zdroj: <a href="https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/">OpenAI, 2025</a></p>
 </div>
 </div>
 <aside>https://openai.com/index/strengthening-chatgpt-responses-in-sensitive-conversations/ . V USA o tom v Senáte vypovedali rodičia tínedžerov (NPR, 2025). Otázke vlastného myslenia sa venuje bakalárska práca Bianky Madarászovej, pauseai.sk/kto-sme/#praca.</aside>
@@ -343,7 +353,7 @@ section p,section h1,section h2,section h3{margin:0}
 <div class="panel">
 <p class="num-sm">ETH Zürich</p>
 <p class="cap">Modely vedia z bežných príspevkov na diskusných fórach odhadnúť bydlisko, príjem či vek autora.</p>
-<p class="src">Zdroj: Staab a kol., 2023</p>
+<p class="src">Zdroj: <a href="https://arxiv.org/abs/2310.07298">Staab a kol., 2023</a></p>
 </div>
 </div>
 <aside>https://arxiv.org/abs/2310.07298</aside>
@@ -358,7 +368,7 @@ section p,section h1,section h2,section h3{margin:0}
 <div class="panel">
 <p class="num-sm">Viac ako 2×</p>
 <p class="cap">Podľa Medzinárodnej energetickej agentúry sa spotreba elektriny dátových centier do roku 2030 viac než zdvojnásobí.</p>
-<p class="src">Zdroj: IEA, Energy and AI</p>
+<p class="src">Zdroj: <a href="https://www.iea.org/reports/energy-and-ai">IEA, Energy and AI</a></p>
 </div>
 </div>
 <aside>https://www.iea.org/reports/energy-and-ai</aside>
@@ -373,7 +383,7 @@ section p,section h1,section h2,section h3{margin:0}
 <div class="panel">
 <p class="num-sm">Simulácie kríz</p>
 <p class="cap">Jazykové modely mali sklon konflikt stupňovať a v ojedinelých prípadoch siahli po jadrových zbraniach.</p>
-<p class="src">Zdroj: Rivera a kol., 2024</p>
+<p class="src">Zdroj: <a href="https://arxiv.org/abs/2401.03408">Rivera a kol., 2024</a></p>
 </div>
 </div>
 <aside>https://arxiv.org/abs/2401.03408 a https://www.stopkillerrobots.org/ . Simulácia nie je skutočné velenie.</aside>
@@ -396,7 +406,7 @@ section p,section h1,section h2,section h3{margin:0}
 <div class="panel">
 <p class="num-sm">Scenáre</p>
 <p class="cap">Tento vývoj podrobne opisujú scenáre AI 2027 a AI 2040.</p>
-<p class="src">ai-2027.com · ai-2040.com</p>
+<p class="src"><a href="https://ai-2027.com/">ai-2027.com</a> · <a href="https://ai-2040.com/">ai-2040.com</a></p>
 </div>
 </div>
 <aside>https://ai-2027.com/ a https://ai-2040.com/ . Scenáre nie sú predpoveď, ukazujú možné cesty.</aside>
@@ -413,7 +423,7 @@ section p,section h1,section h2,section h3{margin:0}
 <p class="cap">navrhli chatboty za hodinu študentom z MIT bez prírodovedného vzdelania</p>
 <p class="num-sm">40 000</p>
 <p class="cap">toxických molekúl navrhol model na vývoj liekov za necelých šesť hodín</p>
-<p class="src">Soice a kol., 2023; Urbina a kol., 2022</p>
+<p class="src"><a href="https://arxiv.org/abs/2306.03809">Soice a kol., 2023</a>; <a href="https://www.nature.com/articles/s42256-022-00465-9">Urbina a kol., 2022</a></p>
 </div>
 </div>
 <aside>https://arxiv.org/abs/2306.03809 a https://www.nature.com/articles/s42256-022-00465-9</aside>
@@ -428,7 +438,7 @@ section p,section h1,section h2,section h3{margin:0}
 <div class="panel">
 <p class="num">2025</p>
 <p class="cap">Anthropic opísal špionážnu kampaň, v ktorej väčšinu práce vykonala AI.</p>
-<p class="src">Viac: pauseai.sk/informacie/#utoky</p>
+<p class="src">Viac: <a href="/informacie/#utoky">pauseai.sk/informacie/#utoky</a></p>
 </div>
 </div>
 <aside>Príklady a merania sú pri tvrdení „AI sa už používa aj pri útokoch“ na pauseai.sk/informacie.</aside>
@@ -443,7 +453,7 @@ section p,section h1,section h2,section h3{margin:0}
 <div class="panel">
 <p class="num">38–51 %</p>
 <p class="cap">z 2 778 opýtaných výskumníkov AI dalo aspoň desaťpercentnú šancu, že pokročilá AI povedie k následkom takým zlým ako vyhynutie ľudstva.</p>
-<p class="src">Zdroj: Grace a kol., 2024</p>
+<p class="src">Zdroj: <a href="https://arxiv.org/abs/2401.02843">Grace a kol., 2024</a></p>
 </div>
 </div>
 <aside>Je to odhad, na ktorého pravdepodobnosti sa odborníci výrazne nezhodnú, a väčšina výskumníkov čaká skôr dobré následky. Vyhlásenie, že toto riziko má byť globálnou prioritou, podpísali aj šéfovia firiem, ktoré tieto systémy vyvíjajú. Prieskum: https://arxiv.org/abs/2401.02843 . Viac: pauseai.sk/informacie/#obavy</aside>
@@ -456,9 +466,9 @@ section p,section h1,section h2,section h3{margin:0}
 <p class="body">Zlý koniec si nevyžaduje vzburu strojov. Ekonomika, kultúra a štát dnes potrebujú ľudskú prácu a súhlas. Ak rozhodnutie za rozhodnutím prenecháme systémom, ktorým nerozumieme, môžeme o vplyv na vlastnú budúcnosť prísť bez jediného dramatického okamihu.</p>
 </div>
 <div class="panel">
-<p class="num-sm">Gradual Disempowerment</p>
+<p class="num-sm num-long">Gradual Disempowerment</p>
 <p class="cap">Štúdia, ktorej prvým autorom je český vedec Jan Kulveit z Karlovej univerzity.</p>
-<p class="src">gradual-disempowerment.ai</p>
+<p class="src"><a href="https://gradual-disempowerment.ai/">gradual-disempowerment.ai</a></p>
 </div>
 </div>
 <aside>https://gradual-disempowerment.ai/</aside>
@@ -506,19 +516,20 @@ section p,section h1,section h2,section h3{margin:0}
 <div class="center">
 <p class="eyebrow">ČO ŽIADAME</p>
 <h1>Pozastaviť tréning ešte výkonnejších systémov</h1>
-<p class="lead">Kým nebudeme vedieť, ako tieto riziká zvládnuť. Viac na pauseai.sk.</p>
+<p class="lead">Kým nebudeme vedieť, ako tieto riziká zvládnuť. Viac v <a href="/clanky/rizika-umelej-inteligencie/">článku so zdrojmi na pauseai.sk</a>.</p>
 </div>
 </section>
 </div>
-<div id="hint"><span class="keys">← → · F celá obrazovka</span><span class="touch">Potiahnite prstom ← →</span></div>
+<div id="hint"><span class="keys">← → · F celá obrazovka</span><span class="turn">Otočte telefón na šírku · </span><span class="touch">Potiahnite prstom ← →</span></div>
 <script>
-const S=[...document.querySelectorAll('#stage section')],st=document.getElementById('stage');
+const S=[...document.querySelectorAll('#stage section')],st=document.getElementById('stage'),root=document.documentElement;
 let i=Math.max(0,S.findIndex(s=>'#'+s.id===location.hash));
-function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(${(innerWidth-1920*k)/2}px,${(innerHeight-1080*k)/2}px) scale(${k})`}
+// clientWidth, not innerWidth: on phones innerWidth grows with the 1920 px stage, so the slide would never be scaled down to the screen.
+function fit(){const w=root.clientWidth,h=root.clientHeight,k=Math.min(w/1920,h/1080);st.style.transform=`translate(${(w-1920*k)/2}px,${(h-1080*k)/2}px) scale(${k})`}
 function show(n){i=Math.min(S.length-1,Math.max(0,n));S.forEach((s,j)=>s.classList.toggle('on',j==i));history.replaceState(null,'','#'+S[i].id)}
 addEventListener('resize',fit);
-addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key))show(i+1);else if(['ArrowLeft','PageUp','Backspace'].includes(e.key))show(i-1);else if(e.key=='Home')show(0);else if(e.key=='End')show(S.length-1);else if(e.key=='f')document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()});
-addEventListener('click',e=>show(e.clientX>innerWidth/3?i+1:i-1));
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||(e.key=='Enter'&&e.target.closest('a')))return;if(['ArrowRight','PageDown',' ','Enter'].includes(e.key))show(i+1);else if(['ArrowLeft','PageUp','Backspace'].includes(e.key))show(i-1);else if(e.key=='Home')show(0);else if(e.key=='End')show(S.length-1);else if(e.key.toLowerCase()=='f')root.requestFullscreen&&root.requestFullscreen()});
+addEventListener('click',e=>{if(!e.target.closest('a'))show(e.clientX>root.clientWidth/3?i+1:i-1)});
 let tx=null,ty=0;
 addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
 addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){e.preventDefault();show(dx<0?i+1:i-1)}});

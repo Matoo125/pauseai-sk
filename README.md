@@ -24,6 +24,8 @@ The pages:
   or figure behind it, a few lines of context including what the data doesn't show, and its
   sources. The reading list closes the page.
 - **/clanky/** — articles, one page each.
+- **/spravy/** — short news with links to their sources, newest first.
+- **/prezentacie/rizika/** — the risks article as a slide deck for talks, linked from the article.
 - **/otazky/** — objections and answers.
 - **/kto-sme/** — who is behind the site.
 - **/spatna-vazba/** — a form for remarks about the site, for people without a GitHub account.
@@ -37,6 +39,7 @@ The pages:
 | Text of the English landing page | `src/copy/en.yaml` |
 | A claim on `/informacie/` | its Markdown file in `src/content/tvrdenia/` |
 | An article on `/clanky/` | its Markdown file in `src/content/clanky/`; a new file becomes a new article, `draft: true` hides one |
+| The slide deck of the risks article | `public/prezentacie/rizika/index.html`, one plain HTML file with its fonts beside it; it is not built from the article, so change both |
 | A question on `/otazky/` | its Markdown file in `src/content/otazky/` |
 | The reading list | one Markdown file per book or report in `src/content/zdroje/` (covers in `covers/`) |
 | The about page | `src/content/stranky/kto-sme.md` |

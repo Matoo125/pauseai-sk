@@ -31,7 +31,7 @@ firiem, ktoré tieto systémy vyvíjajú.
 
 Podobne hovoria aj ľudia priamo z laboratórií. V rozhovoroch na stránke
 [frominside.ai](https://frominside.ai/) opisujú svoje obavy súčasní aj bývalí zamestnanci
-OpenAI, Google DeepMind a Anthropic. Neel Nanda z Google DeepMind tam hovorí: „Dal by som
+OpenAI, Google DeepMind a Anthropic. Neel Nanda, vtedy z Google DeepMind, tam hovorí: „Dal by som
 aspoň desaťpercentnú šancu, že to spôsobí vyhynutie ľudstva, a to je absurdne veľa.“
 (náš preklad)
 

@@ -84,7 +84,7 @@ viac než zdvojnásobí a hlavným dôvodom je AI
 
 Armády už nasadzujú drony, ktoré si cieľ vyhľadajú samy, a systémy, ktoré navrhujú postup na
 bojisku. Rýchlosť rozhodovania tlačí na to, aby z neho človek postupne vypadol. V simuláciách
-medzinárodných kríz mali jazykové modely sklon ku konflikt stupňovať a v ojedinelých prípadoch
+medzinárodných kríz mali jazykové modely sklon konflikt stupňovať a v ojedinelých prípadoch
 siahli po jadrových zbraniach ([Rivera a kol., 2024](https://arxiv.org/abs/2401.03408)).
 Zákaz takýchto zbraní žiada kampaň [Stop Killer Robots](https://www.stopkillerrobots.org/).
 
